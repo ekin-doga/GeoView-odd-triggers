@@ -127,11 +127,11 @@ isi_idx = randi(length(cfg.ISI_vals), n_total, 1);
 all_trials.ISI = cfg.ISI_vals(isi_idx)';
 
 %% --- Assign trigger IDs ---
-% Encoding: category_base + typicality_bin
-%   Bedrooms:     10 + bin  →  11-20
-%   Kitchens:     20 + bin  →  21-30
-%   Living rooms: 30 + bin  →  31-40
-%   Attn check:   50
+% Encoding: category_base + 2*typicality_bin (all odd — see trigger_design.md)
+%   Bedrooms:     9  + 2*bin  →  11, 13, 15, 17, 19, 21, 23, 25, 27, 29
+%   Kitchens:     29 + 2*bin  →  31, 33, 35, 37, 39, 41, 43, 45, 47, 49
+%   Living rooms: 49 + 2*bin  →  51, 53, 55, 57, 59, 61, 63, 65, 67, 69
+%   Attn check:   71
 
 cat_base_map = containers.Map(...
     {'bedrooms', 'kitchens', 'living_rooms'}, ...

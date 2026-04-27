@@ -39,8 +39,13 @@ So fix_onset is set to **1** and all stimulus codes are made **odd**.
 | Kitchens bin 1–10 | 31, 33, 35, 37, 39, 41, 43, 45, 47, 49 | Odd |
 | Living rooms bin 1–10 | 51, 53, 55, 57, 59, 61, 63, 65, 67, 69 | Odd |
 | Attn check | 71 | Odd |
+| Response | 73 | Odd |
 
 Stimulus codes are computed as `base + 2 * typicality_bin` in `create_sequence_new.m`.
+
+### Response trigger smear analysis
+
+The response trigger fires at the stimulus-offset flip, immediately after a stimulus code. The EEG may briefly see `stim_code OR 73`. Because 73 = `0b01001001`, this OR always produces a value ≥ 73 for every stimulus code in the range 11–71. Those smeared values fall outside the valid code range and can be filtered in analysis. The fix_onset transition is also safe: `1 OR 73 = 73`.
 
 ## Why This Works
 
@@ -48,7 +53,7 @@ Any fix→stimulus smear now just reads the stimulus code again:
 
 ```
 fix_onset  =  1 = 0b00000001
-stim_code  = 40 = 0b00101001  (new odd code)
+stim_code  = 41 = 0b00101001  (new odd code)
 smear      = 41 = 0b00101001  = stim_code  ✓
 ```
 

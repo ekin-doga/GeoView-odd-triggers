@@ -32,26 +32,18 @@ cfg.attn_check_subfolder = 'stimuli_all';  % lives in Stimuli/stimuli_practise/B
 
 %% Experiment settings
 
-% Set 1 composition: 3 categories × 10 bins × 4 per bin = 120 per block
+% Set 1 composition: 3 categories × 10 bins × 5 per bin = 150 per block
 cfg.n_categories      = 3;          % bedrooms, kitchens, living_rooms
 cfg.n_bins            = 10;         % typicality bins 1–10
 cfg.n_per_bin         = 5;          % images per category per bin
-cfg.n_set1_per_block  = cfg.n_categories * cfg.n_bins * cfg.n_per_bin;  % 120
+cfg.n_set1_per_block  = cfg.n_categories * cfg.n_bins * cfg.n_per_bin;  % 150
 
 % Set 2: attention-check images
 cfg.n_attn_images     = 3;          % number of distinct attention-check images
 
-% Attention-check target rate: ~10% of total trials per block
-% Total trials = set1 + attn_checks => attn ≈ 10% of total
-%   Let n_set1 = 120, target_rate = 0.10
-%   n_attn / (120 + n_attn) = 0.10  => n_attn ≈ 13.3, round to 13
-cfg.attn_check_rate   = 0.10;       % desired fraction of total trials
-
-% Number of attention-check insertions per block (derived at init time
-% from n_set1_per_block and attn_check_rate — stored here for reference)
-%   n_attn = round(n_set1 * rate / (1 - rate))
-cfg.n_attn_per_block  = round(cfg.n_set1_per_block * cfg.attn_check_rate / ...
-                              (1 - cfg.attn_check_rate));   % ≈ 13
+% 1 attention check per 10 set1 stimuli (10% of set1 count)
+cfg.attn_check_rate   = 0.10;
+cfg.n_attn_per_block  = round(cfg.n_set1_per_block * cfg.attn_check_rate);  % 15
 
 cfg.n_blocks          = 16;          % number of blocks
 
@@ -91,6 +83,7 @@ cfg.triggers.base_bedrooms    = 9;
 cfg.triggers.base_kitchens    = 29;
 cfg.triggers.base_livingrooms = 49;
 cfg.triggers.attn_check       = 71;
+cfg.triggers.response         = 73;
 
 %% Participant seed
 if nargin >= 1 && ~isempty(participant_id)

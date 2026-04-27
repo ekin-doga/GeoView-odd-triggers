@@ -187,6 +187,9 @@ try
         % Draw feedback fixation and flip at stimulus offset
         my_optimal_fixationpoint(window, screen_cfg.center_X, screen_cfg.center_Y, ...
             0.6, fix_color, screen_cfg.white/2, screen_cfg.pixperdeg);
+        if Report == 1
+            trigger.drawTriggerPixel(cfg.triggers.response);
+        end
         Screen('Flip', window, vbl + cfg.stim_dur);
         Info.stim_offset(trial) = vbl + cfg.stim_dur;
 
@@ -194,12 +197,12 @@ try
 
         %% -- Save after every trial --
         save(fullfile(participant_dir, Log.logfilename), 'Log');
-        save(fullfile(participant_dir, ['Info_', num2str(participant_id), '.mat']), 'Info');
+        save(fullfile(participant_dir, ['GEO_View_', num2str(participant_id), '.mat']), 'Info');
 
     end
 
     % Write final CSV
-    writetable(Info, fullfile(participant_dir, ['Info_', num2str(participant_id), '.csv']));
+    writetable(Info, fullfile(participant_dir, ['GEO_View_', num2str(participant_id), '.csv']));
 
     % Send experiment-end trigger
     trigger.sendTrigger(cfg.triggers.experiment_end);
